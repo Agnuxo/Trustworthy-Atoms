@@ -1,0 +1,426 @@
+{
+  "scenes": [
+    {
+      "tag": "opening",
+      "start": 0.0,
+      "duration": 8.9,
+      "en": [
+        {
+          "start": 0.373375,
+          "end": 1.7727916666666665,
+          "text": "Can we trust the atoms?"
+        },
+        {
+          "start": 2.217791666666667,
+          "end": 6.310958333333334,
+          "text": "Every white cross in this simulated\nimage matches a reference column."
+        },
+        {
+          "start": 6.755958333333333,
+          "end": 8.459375,
+          "text": "Would you trust this measurement?"
+        }
+      ],
+      "es": [
+        {
+          "start": 0.273,
+          "end": 2.0690416666666667,
+          "text": "¿Podemos fiarnos de los átomos?"
+        },
+        {
+          "start": 2.3641666666666667,
+          "end": 6.815666666666667,
+          "text": "Cada cruz blanca de esta simulación\ncoincide con una columna de referencia."
+        },
+        {
+          "start": 7.110791666666667,
+          "end": 8.597999999999999,
+          "text": "¿Te fiarías de la medida?"
+        }
+      ]
+    },
+    {
+      "tag": "blind",
+      "start": 8.9,
+      "duration": 12.1,
+      "en": [
+        {
+          "start": 9.429791666666667,
+          "end": 12.802166666666666,
+          "text": "Now look below. The detector\nmissed an entire lattice."
+        },
+        {
+          "start": 13.247166666666667,
+          "end": 16.947333333333333,
+          "text": "Thirty-one correct detections.\nTwenty-eight missing columns."
+        },
+        {
+          "start": 17.392333333333333,
+          "end": 20.343416666666666,
+          "text": "A score based on detected\npeaks can miss the gap."
+        }
+      ],
+      "es": [
+        {
+          "start": 9.173,
+          "end": 12.3995,
+          "text": "Mira abajo. El detector\nse saltó una red entera."
+        },
+        {
+          "start": 12.585791666666667,
+          "end": 16.217708333333334,
+          "text": "Treinta y un aciertos.\nVeintiocho columnas sin detectar."
+        },
+        {
+          "start": 16.404,
+          "end": 20.698,
+          "text": "Si solo puntuamos los picos detectados,\nel hueco puede pasar inadvertido."
+        }
+      ]
+    },
+    {
+      "tag": "smoothing",
+      "start": 21.0,
+      "duration": 10.666666666666666,
+      "en": [
+        {
+          "start": 21.273,
+          "end": 24.34795833333333,
+          "text": "In this experimental image,\nfollow the gold ring."
+        },
+        {
+          "start": 24.532208333333333,
+          "end": 28.46558333333333,
+          "text": "Gaussian smoothing pushes a weak\npeak below the detection threshold."
+        },
+        {
+          "start": 28.649833333333333,
+          "end": 31.364625,
+          "text": "A missing peak alone\ncannot prove a vacancy."
+        }
+      ],
+      "es": [
+        {
+          "start": 21.273,
+          "end": 24.247208333333333,
+          "text": "En la imagen experimental,\nsigue el círculo dorado."
+        },
+        {
+          "start": 24.564083333333333,
+          "end": 28.265625,
+          "text": "El filtro gaussiano deja un pico\ndébil por debajo del umbral."
+        },
+        {
+          "start": 28.5825,
+          "end": 31.364625,
+          "text": "La pérdida de un pico no\ndemuestra una vacante."
+        }
+      ]
+    },
+    {
+      "tag": "paired",
+      "start": 31.666666666666664,
+      "duration": 10.166666666666666,
+      "en": [
+        {
+          "start": 31.939666666666668,
+          "end": 35.487750000000005,
+          "text": "Across ten images, we tracked\nthe same reference positions."
+        },
+        {
+          "start": 35.682,
+          "end": 38.50845833333334,
+          "text": "Smoothing reduced mean\nerror on common matches,"
+        },
+        {
+          "start": 38.702708333333334,
+          "end": 41.531333333333336,
+          "text": "but lost 28 matches and gained only two."
+        }
+      ],
+      "es": [
+        {
+          "start": 31.939666666666668,
+          "end": 34.96233333333333,
+          "text": "Seguimos las mismas\nreferencias en diez imágenes."
+        },
+        {
+          "start": 35.14233333333333,
+          "end": 38.79333333333334,
+          "text": "El filtrado redujo el error medio\nen las coincidencias comunes,"
+        },
+        {
+          "start": 38.973333333333336,
+          "end": 41.53129166666667,
+          "text": "pero perdió 28 y solo añadió dos."
+        }
+      ]
+    },
+    {
+      "tag": "patches",
+      "start": 41.83333333333333,
+      "duration": 11.866666666666667,
+      "en": [
+        {
+          "start": 42.10633333333333,
+          "end": 45.770833333333336,
+          "text": "We kept the detector fixed\nand scored each 9 × 9 patch."
+        },
+        {
+          "start": 46.12954166666667,
+          "end": 48.840500000000006,
+          "text": "PixelFlow updates each\ncell from its neighbors."
+        },
+        {
+          "start": 49.19920833333333,
+          "end": 53.398,
+          "text": "Both patch models rank images by\nthe mean score of their detections."
+        }
+      ],
+      "es": [
+        {
+          "start": 42.10633333333333,
+          "end": 45.387208333333334,
+          "text": "Con el detector fijo,\npuntuamos parches de 9 × 9."
+        },
+        {
+          "start": 45.569833333333335,
+          "end": 48.69383333333334,
+          "text": "PixelFlow actualiza cada\ncelda según sus vecinas."
+        },
+        {
+          "start": 48.87645833333333,
+          "end": 53.398,
+          "text": "Ambos modelos ordenan las imágenes por\nla puntuación media de sus detecciones."
+        }
+      ]
+    },
+    {
+      "tag": "ranking",
+      "start": 53.699999999999996,
+      "duration": 14.733333333333333,
+      "en": [
+        {
+          "start": 54.228625,
+          "end": 58.873583333333336,
+          "text": "On held-out scenes, any\nimage below 0.8 in F1 fails."
+        },
+        {
+          "start": 59.318583333333336,
+          "end": 64.690875,
+          "text": "Keeping half the views, starter\nconfidence let 479 failures through."
+        },
+        {
+          "start": 65.135875,
+          "end": 67.778375,
+          "text": "Both patch models let\nthrough the same four."
+        }
+      ],
+      "es": [
+        {
+          "start": 53.973,
+          "end": 57.90133333333333,
+          "text": "En la prueba, falla toda\nimagen con F1 inferior a 0,8."
+        },
+        {
+          "start": 58.08170833333333,
+          "end": 64.47316666666667,
+          "text": "Al conservar la mitad de las imágenes, la\nconfianza inicial dejó pasar 479 fallos."
+        },
+        {
+          "start": 64.65354166666667,
+          "end": 68.13133333333333,
+          "text": "Ambos modelos de parches\ndejaron pasar los mismos cuatro."
+        }
+      ]
+    },
+    {
+      "tag": "mixture",
+      "start": 68.43333333333332,
+      "duration": 12.2,
+      "en": [
+        {
+          "start": 68.96583333333334,
+          "end": 72.69783333333334,
+          "text": "Take half at each noise level\nand hundreds of failures return."
+        },
+        {
+          "start": 73.14283333333333,
+          "end": 76.36754166666667,
+          "text": "We required PixelFlow to\nbeat plain patches twice."
+        },
+        {
+          "start": 76.81254166666666,
+          "end": 79.973,
+          "text": "It tied both times, so we\nkept starter confidence."
+        }
+      ],
+      "es": [
+        {
+          "start": 68.70633333333333,
+          "end": 72.86029166666667,
+          "text": "Si retenemos la mitad por nivel de\nruido, reaparecen cientos de fallos."
+        },
+        {
+          "start": 73.04725,
+          "end": 76.82125,
+          "text": "PixelFlow debía superar a los\nparches simples en ambas pruebas."
+        },
+        {
+          "start": 77.00820833333333,
+          "end": 80.33137500000001,
+          "text": "Empató dos veces. Mantenemos\nla confianza inicial."
+        }
+      ]
+    },
+    {
+      "tag": "alerts",
+      "start": 80.63333333333333,
+      "duration": 14.566666666666666,
+      "en": [
+        {
+          "start": 81.228125,
+          "end": 84.26816666666667,
+          "text": "Now review the lowest scoring\ntenth of all detections."
+        },
+        {
+          "start": 84.71316666666667,
+          "end": 89.90758333333333,
+          "text": "PixelFlow flagged 265 more\nunmatched peaks than plain patches."
+        },
+        {
+          "start": 90.35258333333333,
+          "end": 94.45358333333334,
+          "text": "It caught 39%. The most\nwe could catch was 40%."
+        }
+      ],
+      "es": [
+        {
+          "start": 80.90633333333334,
+          "end": 83.81058333333334,
+          "text": "Revisemos el diez por\nciento con menor puntuación."
+        },
+        {
+          "start": 83.99520833333334,
+          "end": 89.51483333333334,
+          "text": "PixelFlow localizó 265 picos sin\npareja más que los parches simples."
+        },
+        {
+          "start": 89.69945833333334,
+          "end": 94.898,
+          "text": "Localizó el 39 %. El\nmáximo posible era el 40 %."
+        }
+      ]
+    },
+    {
+      "tag": "transfer",
+      "start": 95.19999999999999,
+      "duration": 12.7,
+      "en": [
+        {
+          "start": 95.82,
+          "end": 99.44783333333334,
+          "text": "Only 19 of 94 experimental views passed."
+        },
+        {
+          "start": 99.89283333333333,
+          "end": 103.72179166666668,
+          "text": "Keeping 47 means accepting\nat least 28 failures."
+        },
+        {
+          "start": 104.16679166666667,
+          "end": 106.49545833333333,
+          "text": "All three rankings shown\nreached that limit."
+        }
+      ],
+      "es": [
+        {
+          "start": 95.473,
+          "end": 100.22325000000001,
+          "text": "Solo 19 de 94 imágenes\nexperimentales superaron el umbral."
+        },
+        {
+          "start": 100.40854166666666,
+          "end": 104.41120833333333,
+          "text": "Al conservar 47, se\ncuelan al menos 28 fallos."
+        },
+        {
+          "start": 104.5965,
+          "end": 107.598,
+          "text": "Los tres métodos mostrados\nllegaron a ese límite."
+        }
+      ]
+    },
+    {
+      "tag": "contrast",
+      "start": 107.89999999999999,
+      "duration": 10.033333333333333,
+      "en": [
+        {
+          "start": 108.19583333333334,
+          "end": 111.44095833333334,
+          "text": "Smoothing raised pooled\nF1 in both larger sets."
+        },
+        {
+          "start": 111.88595833333333,
+          "end": 117.59983333333334,
+          "text": "Yet in nine of the ten earlier fields, common\nmatches moved closer while detection got worse."
+        }
+      ],
+      "es": [
+        {
+          "start": 108.173,
+          "end": 112.09816666666667,
+          "text": "El suavizado mejoró el F1 global\nen los dos conjuntos grandes."
+        },
+        {
+          "start": 112.32991666666666,
+          "end": 117.63133333333333,
+          "text": "En nueve de las diez imágenes previas, mejoró\nla localización común y empeoró la detección."
+        }
+      ]
+    },
+    {
+      "tag": "close",
+      "start": 117.93333333333332,
+      "duration": 8.733333333333333,
+      "en": [
+        {
+          "start": 118.26991666666666,
+          "end": 121.74229166666667,
+          "text": "Open the viewer, switch the\noverlays, and change the coverage."
+        },
+        {
+          "start": 122.18729166666667,
+          "end": 126.276875,
+          "text": "Check the raw image for missed\nregions before you infer a defect."
+        }
+      ],
+      "es": [
+        {
+          "start": 118.21120833333333,
+          "end": 121.91454166666666,
+          "text": "En el visor puedes alternar las\nmarcas y cambiar la cobertura."
+        },
+        {
+          "start": 122.35954166666667,
+          "end": 126.35791666666667,
+          "text": "Antes de inferir un defecto, revisa\nlas zonas sin marcar del original."
+        }
+      ]
+    }
+  ],
+  "duration": 126.66666666666667,
+  "voices": {
+    "en": [
+      "af_heart",
+      "en-us",
+      0.98
+    ],
+    "es": [
+      "ef_dora",
+      "es",
+      1.01
+    ]
+  }
+}

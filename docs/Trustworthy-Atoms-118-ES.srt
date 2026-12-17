@@ -1,0 +1,152 @@
+1
+00:00:00,273 --> 00:00:02,069
+¿Podemos fiarnos de los átomos?
+
+2
+00:00:02,364 --> 00:00:06,816
+Cada cruz blanca de esta simulación
+coincide con una columna de referencia.
+
+3
+00:00:07,111 --> 00:00:08,598
+¿Te fiarías de la medida?
+
+4
+00:00:09,173 --> 00:00:12,400
+Mira abajo. El detector
+se saltó una red entera.
+
+5
+00:00:12,586 --> 00:00:16,218
+Treinta y un aciertos.
+Veintiocho columnas sin detectar.
+
+6
+00:00:16,404 --> 00:00:20,698
+Si solo puntuamos los picos detectados,
+el hueco puede pasar inadvertido.
+
+7
+00:00:21,273 --> 00:00:24,247
+En la imagen experimental,
+sigue el círculo dorado.
+
+8
+00:00:24,564 --> 00:00:28,266
+El filtro gaussiano deja un pico
+débil por debajo del umbral.
+
+9
+00:00:28,582 --> 00:00:31,365
+La pérdida de un pico no
+demuestra una vacante.
+
+10
+00:00:31,940 --> 00:00:34,962
+Seguimos las mismas
+referencias en diez imágenes.
+
+11
+00:00:35,142 --> 00:00:38,793
+El filtrado redujo el error medio
+en las coincidencias comunes,
+
+12
+00:00:38,973 --> 00:00:41,531
+pero perdió 28 y solo añadió dos.
+
+13
+00:00:42,106 --> 00:00:45,387
+Con el detector fijo,
+puntuamos parches de 9 × 9.
+
+14
+00:00:45,570 --> 00:00:48,694
+PixelFlow actualiza cada
+celda según sus vecinas.
+
+15
+00:00:48,876 --> 00:00:53,398
+Ambos modelos ordenan las imágenes por
+la puntuación media de sus detecciones.
+
+16
+00:00:53,973 --> 00:00:57,901
+En la prueba, falla toda
+imagen con F1 inferior a 0,8.
+
+17
+00:00:58,082 --> 00:01:04,473
+Al conservar la mitad de las imágenes, la
+confianza inicial dejó pasar 479 fallos.
+
+18
+00:01:04,654 --> 00:01:08,131
+Ambos modelos de parches
+dejaron pasar los mismos cuatro.
+
+19
+00:01:08,706 --> 00:01:12,860
+Si retenemos la mitad por nivel de
+ruido, reaparecen cientos de fallos.
+
+20
+00:01:13,047 --> 00:01:16,821
+PixelFlow debía superar a los
+parches simples en ambas pruebas.
+
+21
+00:01:17,008 --> 00:01:20,331
+Empató dos veces. Mantenemos
+la confianza inicial.
+
+22
+00:01:20,906 --> 00:01:23,811
+Revisemos el diez por
+ciento con menor puntuación.
+
+23
+00:01:23,995 --> 00:01:29,515
+PixelFlow localizó 265 picos sin
+pareja más que los parches simples.
+
+24
+00:01:29,699 --> 00:01:34,898
+Localizó el 39 %. El
+máximo posible era el 40 %.
+
+25
+00:01:35,473 --> 00:01:40,223
+Solo 19 de 94 imágenes
+experimentales superaron el umbral.
+
+26
+00:01:40,409 --> 00:01:44,411
+Al conservar 47, se
+cuelan al menos 28 fallos.
+
+27
+00:01:44,596 --> 00:01:47,598
+Los tres métodos mostrados
+llegaron a ese límite.
+
+28
+00:01:48,173 --> 00:01:52,098
+El suavizado mejoró el F1 global
+en los dos conjuntos grandes.
+
+29
+00:01:52,330 --> 00:01:57,631
+En nueve de las diez imágenes previas, mejoró
+la localización común y empeoró la detección.
+
+30
+00:01:58,211 --> 00:02:01,915
+En el visor puedes alternar las
+marcas y cambiar la cobertura.
+
+31
+00:02:02,360 --> 00:02:06,358
+Antes de inferir un defecto, revisa
+las zonas sin marcar del original.
+

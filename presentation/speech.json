@@ -1,0 +1,141 @@
+[
+  [
+    "opening",
+    [
+      "Can we trust the atoms?",
+      "Every white cross in this simulated image matches a reference column.",
+      "Would you trust this measurement?"
+    ],
+    [
+      "¿Podemos fiarnos de los átomos?",
+      "Cada cruz blanca de esta simulación coincide con una columna de referencia.",
+      "¿Te fiarías de la medida?"
+    ]
+  ],
+  [
+    "blind",
+    [
+      "Now look below. The detector missed an entire lattice.",
+      "Thirty-one correct detections. Twenty-eight missing columns.",
+      "A score based on detected peaks can miss the gap."
+    ],
+    [
+      "Mira abajo. El detector se saltó una red entera.",
+      "Treinta y un aciertos. Veintiocho columnas sin detectar.",
+      "Si solo puntuamos los picos detectados, el hueco puede pasar inadvertido."
+    ]
+  ],
+  [
+    "smoothing",
+    [
+      "In this experimental image, follow the gold ring.",
+      "Gaussian smoothing pushes a weak peak below the detection threshold.",
+      "A missing peak alone cannot prove a vacancy."
+    ],
+    [
+      "En la imagen experimental, sigue el círculo dorado.",
+      "El filtro gaussiano deja un pico débil por debajo del umbral.",
+      "La pérdida de un pico no demuestra una vacante."
+    ]
+  ],
+  [
+    "paired",
+    [
+      "Across ten images, we tracked the same reference positions.",
+      "Smoothing reduced mean error on common matches,",
+      "but lost twenty-eight matches and gained only two."
+    ],
+    [
+      "Seguimos las mismas referencias en diez imágenes.",
+      "El filtrado redujo el error medio en las coincidencias comunes,",
+      "pero perdió veintiocho y solo añadió dos."
+    ]
+  ],
+  [
+    "patches",
+    [
+      "We kept the detector fixed and scored each nine by nine patch.",
+      "Pixel Flow updates each cell from its neighbors.",
+      "Both patch models rank images by the mean score of their detections."
+    ],
+    [
+      "Con el detector fijo, puntuamos parches de nueve por nueve.",
+      "Píxel Flou actualiza cada celda según sus vecinas.",
+      "Ambos modelos ordenan las imágenes por la puntuación media de sus detecciones."
+    ]
+  ],
+  [
+    "ranking",
+    [
+      "On held-out scenes, any image below zero point eight in F one fails.",
+      "Keeping half the views, starter confidence let four hundred and seventy-nine failures through.",
+      "Both patch models let through the same four."
+    ],
+    [
+      "En la prueba, falla toda imagen con efe uno inferior a cero coma ocho.",
+      "Al conservar la mitad de las imágenes, la confianza inicial dejó pasar cuatrocientos setenta y nueve fallos.",
+      "Ambos modelos de parches dejaron pasar los mismos cuatro."
+    ]
+  ],
+  [
+    "mixture",
+    [
+      "Take half at each noise level and hundreds of failures return.",
+      "We required Pixel Flow to beat plain patches twice.",
+      "It tied both times, so we kept starter confidence."
+    ],
+    [
+      "Si retenemos la mitad por nivel de ruido, reaparecen cientos de fallos.",
+      "Píxel Flou debía superar a los parches simples en ambas pruebas.",
+      "Empató dos veces. Mantenemos la confianza inicial."
+    ]
+  ],
+  [
+    "alerts",
+    [
+      "Now review the lowest scoring tenth of all detections.",
+      "Pixel Flow flagged two hundred and sixty-five more unmatched peaks than plain patches.",
+      "It caught thirty-nine percent. The most we could catch was forty percent."
+    ],
+    [
+      "Revisemos el diez por ciento con menor puntuación.",
+      "Píxel Flou localizó doscientos sesenta y cinco picos sin pareja más que los parches simples.",
+      "Localizó el treinta y nueve por ciento. El máximo posible era el cuarenta por ciento."
+    ]
+  ],
+  [
+    "transfer",
+    [
+      "Only nineteen of ninety-four experimental views passed.",
+      "Keeping forty-seven means accepting at least twenty-eight failures.",
+      "All three rankings shown reached that limit."
+    ],
+    [
+      "Solo diecinueve de noventa y cuatro imágenes experimentales superaron el umbral.",
+      "Al conservar cuarenta y siete, se cuelan al menos veintiocho fallos.",
+      "Los tres métodos mostrados llegaron a ese límite."
+    ]
+  ],
+  [
+    "contrast",
+    [
+      "Smoothing raised pooled F one in both larger sets.",
+      "Yet in nine of the ten earlier fields, common matches moved closer while detection got worse."
+    ],
+    [
+      "El suavizado mejoró la efe uno global en los dos conjuntos grandes.",
+      "En nueve de las diez imágenes previas, mejoró la localización común y empeoró la detección."
+    ]
+  ],
+  [
+    "close",
+    [
+      "Open the viewer, switch the overlays, and change the coverage.",
+      "Check the raw image for missed regions before you infer a defect."
+    ],
+    [
+      "En el visor puedes alternar las marcas y cambiar la cobertura.",
+      "Antes de inferir un defecto, revisa las zonas sin marcar del original."
+    ]
+  ]
+]
