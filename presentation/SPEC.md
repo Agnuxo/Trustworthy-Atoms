@@ -1,22 +1,22 @@
-# Short film • Agnuxo1Lab · challenge 1.18
-1920 × 1080. 30 fps. 16:9. One visual master in English and two synchronized narration tracks (EN and ES). Use 48 kHz AAC for delivery. Burn in two-line captions from the same speech timing and ship standalone SRT and VTT. Synthetic voices from Kokoro v1.0, used on CPU.
- 
-Three options considered were a field with 28 missing labels, the disappearing experimental peak and a fixed alert queue. Lead on the field. The closing returns to it. All images derive from public microscopy benchmarks. The simulation is labeled. Displayed scores have a ranking interpretation.
- 
-Field / detection / omission → paired evidence → raw patch / thresholds → global / stratified comparison → alerts → transfer → cross-set contrast → viewer. Scientific screen units are px unless labeled. Comparisons use unwarped images and fixed overlays. White plus for detection, teal circle for matched references, coral cross for miss, gold ring for focus. Images share display gamma 0.78. Quantitative graphics are made from evaluation data. Detail overlays are synchronized, no interpolation of measurements.
- 
-Action area x 100..1820, y 54..1026. Main headings and data x 194..1726, y 108..845. Caption reserve x 205..1715 y 856..970. Small credit rail y 998. Use #08232c / #f8f7f1 as reverse pair. Highlight #5de9d2 / #006e66, warning #ff8065 / #b94124. Source Serif 4 for headings, Source Sans 3 for prose, IBM Plex Mono for measurements. Main numbers ≥60 px, prose ≥34 px, units ≥26 px. Segmented reveals 0.3 to 0.65 s. Linear duration ruler. Use native screen cuts between shots.
- 
-|Frames (inclusive)|Scene|Story|
+# Scientific documentary · 1.18
+
+The opening asks how a microscopist chooses measurements from noisy images. The viewer first sees one crystal, then a batch of simulated images, then the small square behind a decision. A separate smoothing experiment returns to the same crystal. A demonstration and repeatability check conclude the argument.
+
+Two native 1920 × 1080 graphic masters at 30 fps. Each has 4,090 frames. Localized narration, figures, labels and two-line captions share the same scene boundaries. Screens of the published English application retain their original labels.
+
+A registered physical scale and reference mark move with the magnified field. Quantitative overlays use fixed positions and opacity reveals. The white plus is the detection and a gold ring is the reference. The image ranking plot uses a mint dot and a gold diamond to distinguish the two classes by shape and colour. Captions occupy the band below the data at y = 911. The byline and source sit below the time line at y = 975. Source Serif 4, Source Sans 3 and IBM Plex Mono are used with a dark field, warm ivory type, mint results and gold annotations.
+
+|Frames inclusive|Shot|Source and action|
 |---|---|---|
-|0–266|opening|Raw scene 170, then crosses on each detection. Pose the reliability question.|
-|267–629|blind|Show the same field with missed columns marked. Score and F1 disagree.|
-|630–949|smoothing|A fixed location in raw and enhanced data, peak and threshold.|
-|950–1254|paired|Pairs at identical reference IDs. Show intersection, gains, losses and F1.|
-|1255–1610|patches|One simulated 9 × 9 patch and three one-step PixelFlow outputs. Repeat on the same fit without those features.|
-|1611–2052|ranking|Report the raw detector across all test images and the five failure counts at half coverage.|
-|2053–2418|mixture|Compare pooled and stratified retention. Show the no-promotion decision.|
-|2419–2855|alerts|A separate review queue. Show the mathematical ceiling and remaining unmatched detections.|
-|2856–3236|transfer|Show central crops from three materials with explicit scales. No independence claim.|
-|3237–3537|contrast|Compare smoothing on all three sets. F1 and localization can move in opposite directions.|
-|3538–3799|close|Invite inspection of the offline viewer and the unmarked region. Credit the author and tools.|
+|0–345|crystal|Raw strontium titanate, image wei-0009. A registered ring locates reference 342. The scale moves with the specimen.|
+|346–692|selection|The first held-out scene at each of its 12 noise levels. The result uses the entire set of 383 scenes.|
+|693–1084|result|Each mark is one of 2,298 views selected by the labeled ranker. A dot means F1 ≥ 0.80 and a diamond means F1 < 0.80. Positions within each panel run in that model’s rank order. Plain patches and PixelFlow share a count, with different retained sets.|
+|1085–1464|neighbours|Scene 30, view 03, detection 29. The crop is centred on the rounded prediction. Concentric regions describe the local signal.|
+|1465–1840|process|The actual one-step outputs for thresholds 0.25, 0.50 and 0.75. The readout uses four regions of the inner 7 × 7. These produce 12 features.|
+|1841–2343|review|Counts out of 34,673 flags in the simulations. Precision here means the fraction of these alerts that had no reference match at the challenge radius.|
+|2344–2717|focus|The same 15 × 15 pixels on the same display grid. The gold ring is the annotation. The white cross marks each measured position. This illustration was selected to show an improvement.|
+|2718–3225|evidence|A separate filter comparison. Position error uses the common reference set. The pooled F1 score uses all predictions and annotations in the 94 fields. Each pictured crop has its own scale.|
+|3226–3552|viewer|Screens from the public viewer. The left crop shows experimental reference 342. The right comparison shows the simulated cohort at 50% and 75% coverage.|
+|3553–3810|replay|Number of matching CSV files in each group. They are the five raw rankings in four cohorts and three separate filtering runs.|
+|3811–4089|outro|The filtered crystal appears again, with the original scale, reference mark and viewer address.|
+

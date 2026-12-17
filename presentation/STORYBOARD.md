@@ -1,85 +1,94 @@
 # Can we trust the atoms?
 
-Agnuxo1Lab · Challenge 1.18 · 3,800 frames at 30 fps. Graphics in English. Each of the two films has its own narration and captions.
+**Francisco Angulo de Lafuente · Agnuxo1Lab · Challenge 1.18**
 
-|Frames (inclusive)|Scene|Story|
-|---|---|---|
-|0–266|opening|Raw scene 170, then crosses on each detection. Pose the reliability question.|
-|267–629|blind|Show the same field with missed columns marked. Score and F1 disagree.|
-|630–949|smoothing|A fixed location in raw and enhanced data, peak and threshold.|
-|950–1254|paired|Pairs at identical reference IDs. Show intersection, gains, losses and F1.|
-|1255–1610|patches|One simulated 9 × 9 patch and three one-step PixelFlow outputs. Repeat on the same fit without those features.|
-|1611–2052|ranking|Report the raw detector across all test images and the five failure counts at half coverage.|
-|2053–2418|mixture|Compare pooled and stratified retention. Show the no-promotion decision.|
-|2419–2855|alerts|A separate review queue. Show the mathematical ceiling and remaining unmatched detections.|
-|2856–3236|transfer|Show central crops from three materials with explicit scales. No independence claim.|
-|3237–3537|contrast|Compare smoothing on all three sets. F1 and localization can move in opposite directions.|
-|3538–3799|close|Invite inspection of the offline viewer and the unmarked region. Credit the author and tools.|
+English and Spanish transcripts of the two synchronized documentaries. The time marks below identify the picture cuts. Individual cues and audio timing are in [timing.json](timing.json). All comparisons are measurements from this study.
 
-## Narration
+## 00:00.00 · One crystal, one question
 
-### 0.00 s · opening
+Raw strontium titanate, image wei-0009. A registered ring locates reference 342. The scale moves with the specimen.
 
-Can we trust the atoms? Every white cross in this simulated image matches a reference column. Would you trust this measurement?
+**EN** Look closely. In this crystal, a single bright spot can reveal a whole column of atoms. As noise creeps in, which measurements can we trust?
 
-¿Podemos fiarnos de los átomos? Cada cruz blanca de esta simulación coincide con una columna de referencia. ¿Te fiarías de la medida?
+**ES** Observa este cristal. Un solo punto brillante puede revelar toda una columna de átomos. Cuando aumenta el ruido, ¿de qué medidas podemos fiarnos?
 
-### 8.90 s · blind
+## 00:11.53 · Selecting the best half
 
-Now look below. The detector missed an entire lattice. Thirty-one correct detections. Twenty-eight missing columns. A score based on detected peaks can miss the gap.
+The first held-out scene at each of its 12 noise levels. The result uses the entire set of 383 scenes.
 
-Mira abajo. El detector se saltó una red entera. Treinta y un aciertos. Veintiocho columnas sin detectar. Si solo puntuamos los picos detectados, el hueco puede pasar inadvertido.
+**EN** Imagine you could keep just half of these simulated images. With either of our two models, an extra 475 passed the quality test.
 
-### 21.00 s · smoothing
+**ES** Imagina que solo puedes conservar la mitad de estas imágenes simuladas. Con cualquiera de nuestros dos modelos, 475 imágenes más superaron la prueba.
 
-In this experimental image, follow the gold ring. Gaussian smoothing pushes a weak peak below the detection threshold. A missing peak alone cannot prove a vacancy.
+## 00:23.10 · One mark per selected image
 
-En la imagen experimental, sigue el círculo dorado. El filtro gaussiano deja un pico débil por debajo del umbral. La pérdida de un pico no demuestra una vacante.
+Each mark is one of 2,298 views selected by the labeled ranker. A dot means F1 ≥ 0.80 and a diamond means F1 < 0.80. Positions within each panel run in that model’s rank order. Plain patches and PixelFlow share a count, with different retained sets.
 
-### 31.67 s · paired
+**EN** The detector stayed exactly the same. The original confidence score let 479 failures through. With either patch model, that number fell to just four.
 
-Across ten images, we tracked the same reference positions. Smoothing reduced mean error on common matches, but lost 28 matches and gained only two.
+**ES** Usamos siempre el mismo detector. Con la confianza original, pasaron 479 imágenes de baja calidad. Con cualquiera de nuestros dos modelos de parches, solo cuatro.
 
-Seguimos las mismas referencias en diez imágenes. El filtrado redujo el error medio en las coincidencias comunes, pero perdió 28 y solo añadió dos.
+## 00:36.16 · Reading a 9 × 9 patch
 
-### 41.83 s · patches
+Scene 30, view 03, detection 29. The crop is centred on the rounded prediction. Concentric regions describe the local signal.
 
-We kept the detector fixed and scored each 9 × 9 patch. PixelFlow updates each cell from its neighbors. Both patch models rank images by the mean score of their detections.
+**EN** The clue lies in the pixels around each peak. We examine a square just nine pixels across. A small classifier learns which patterns signal a reliable detection.
 
-Con el detector fijo, puntuamos parches de 9 × 9. PixelFlow actualiza cada celda según sus vecinas. Ambos modelos ordenan las imágenes por la puntuación media de sus detecciones.
+**ES** La pista está en los píxeles que rodean cada pico. Estudiamos un cuadrado de apenas nueve píxeles de lado. Un clasificador ligero aprende qué patrones indican una detección fiable.
 
-### 53.70 s · ranking
+## 00:48.83 · How PixelFlow captures local structure
 
-On held-out scenes, any image below 0.8 in F1 fails. Keeping half the views, starter confidence let 479 failures through. Both patch models let through the same four.
+The actual one-step outputs for thresholds 0.25, 0.50 and 0.75. The readout uses four regions of the inner 7 × 7. These produce 12 features.
 
-En la prueba, falla toda imagen con F1 inferior a 0,8. Al conservar la mitad de las imágenes, la confianza inicial dejó pasar 479 fallos. Ambos modelos de parches dejaron pasar los mismos cuatro.
+**EN** Now watch how each pixel responds to its neighbours. We use PixelFlow to capture these patterns at three thresholds. They help us decide which peaks deserve a closer look.
 
-### 68.43 s · mixture
+**ES** Observa cómo responde cada píxel a sus vecinos. Con PixelFlow captamos estos patrones usando tres umbrales. Así sabemos qué picos conviene examinar más de cerca.
 
-Take half at each noise level and hundreds of failures return. We required PixelFlow to beat plain patches twice. It tied both times, so we kept starter confidence.
+## 01:01.36 · Reviewing the lowest-scoring tenth
 
-Si retenemos la mitad por nivel de ruido, reaparecen cientos de fallos. PixelFlow debía superar a los parches simples en ambas pruebas. Empató dos veces. Mantenemos la confianza inicial.
+Counts out of 34,673 flags in the simulations. Precision here means the fraction of these alerts that had no reference match at the challenge radius.
 
-### 80.63 s · alerts
+**EN** In the same simulations, we flagged the lowest-scoring tenth of detections for review. Nearly 98% of PixelFlow's alerts had no matching reference. That's 265 more unmatched peaks than with plain patches.
 
-Now review the lowest scoring tenth of all detections. PixelFlow flagged 265 more unmatched peaks than plain patches. It caught 39%. The most we could catch was 40%.
+**ES** En esas simulaciones, señalamos el 10 % de las detecciones con peor puntuación. Casi el 98 % de los avisos de PixelFlow carecían de referencia asociada. Son 265 picos más que con los parches simples.
 
-Revisemos el diez por ciento con menor puntuación. PixelFlow localizó 265 picos sin pareja más que los parches simples. Localizó el 39 %. El máximo posible era el 40 %.
+## 01:18.13 · Two measurements of one column
 
-### 95.20 s · transfer
+The same 15 × 15 pixels on the same display grid. The gold ring is the annotation. The white cross marks each measured position. This illustration was selected to show an improvement.
 
-Only 19 of 94 experimental views passed. Keeping 47 means accepting at least 28 failures. All three rankings shown reached that limit.
+**EN** Back in our crystal, we ran a separate test. Can a gentle filter improve the measurement? Watch the white cross. With Gaussian smoothing, it lands closer to the gold ring.
 
-Solo 19 de 94 imágenes experimentales superaron el umbral. Al conservar 47, se cuelan al menos 28 fallos. Los tres métodos mostrados llegaron a ese límite.
+**ES** De vuelta al cristal, hicimos una prueba distinta. ¿Puede un filtro suave mejorar la medición? Fíjate en la cruz blanca. Con el filtro gaussiano se acerca al anillo dorado.
 
-### 107.90 s · contrast
+## 01:30.60 · Testing the filter in 94 experimental images
 
-Smoothing raised pooled F1 in both larger sets. Yet in nine of the ten earlier fields, common matches moved closer while detection got worse.
+A separate filter comparison. Position error uses the common reference set. The pooled F1 score uses all predictions and annotations in the 94 fields. Each pictured crop has its own scale.
 
-El suavizado mejoró el F1 global en los dos conjuntos grandes. En nueve de las diez imágenes previas, mejoró la localización común y empeoró la detección.
+**EN** We compared 94 experimental images, before and after smoothing. At over 25,000 sites matched both times, the average position error fell by a third. And the pooled F1 score more than doubled.
 
-### 117.93 s · close
+**ES** Comparamos 94 imágenes experimentales antes y después de filtrar. En más de 25.000 sitios emparejados en ambos casos, el error medio se redujo en un tercio. Y la puntuación global de F1 se multiplicó por más de dos.
 
-Open the viewer, switch the overlays, and change the coverage. Check the raw image for missed regions before you infer a defect.
+## 01:47.53 · An interactive audit
 
-En el visor puedes alternar las marcas y cambiar la cobertura. Antes de inferir un defecto, revisa las zonas sin marcar del original.
+Screens from the public viewer. The left crop shows experimental reference 342. The right comparison shows the simulated cohort at 50% and 75% coverage.
+
+**EN** Try it yourself. Open our viewer and follow a single column. Then change the share of images you keep, and watch the whole collection respond.
+
+**ES** Pruébalo en nuestro visor. Sigue una sola columna de átomos. Cambia la proporción de imágenes que conservas, y observa el resultado en todo el conjunto.
+
+## 01:58.43 · A second run on CPU
+
+Number of matching CSV files in each group. They are the five raw rankings in four cohorts and three separate filtering runs.
+
+**EN** We ran the full analysis again on an ordinary processor. All 23 prediction files matched, byte for byte.
+
+**ES** Repetimos el análisis con un procesador convencional. Los 23 archivos de predicciones fueron idénticos, byte a byte.
+
+## 02:07.03 · An invitation to inspect the data
+
+The filtered crystal appears again, with the original scale, reference mark and viewer address.
+
+**EN** From thousands of images down to one column of atoms, every measurement is open for you to check.
+
+**ES** Desde miles de imágenes hasta una columna de átomos, cada medida está a tu alcance.
+

@@ -1,4 +1,4 @@
-"""Encode two captioned copies of one reviewed graphic master.
+"""Encode the localized scientific documentaries with subtitles and the original score.
 Francisco Angulo de Lafuente / Agnuxo1Lab · original code MIT.
 Environment: ffmpeg 7.1 with libass, libx264 and native aac plus ffprobe.
 """
@@ -8,11 +8,12 @@ import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 ROOT=Path(__file__).parent.resolve().parent
 F=ROOT/'film'
-D=ROOT/'artifacts'
+BASE=ROOT/'artifacts'
+D=BASE/'delivery'
 D.mkdir(exist_ok=True,parents=True)
 frames=json.loads((F/'timing.json').read_text(encoding='utf-8-sig'))
 length=frames['duration']
-master=F/'main.mp4'
+
 def capture(cmd):
     r=subprocess.run(cmd,cwd=F,stdout=subprocess.PIPE,stderr=subprocess.PIPE,encoding='utf-8',errors='replace')
     if r.returncode:raise ValueError((cmd[:6],r.stderr[-460:],r.returncode))
@@ -26,7 +27,7 @@ def stamp(t):
     x=round(t*100)
     return f'{x//360000}:{x//6000%60:02}:{x//100%60:02}.{x%100:02}'
 def caption(lang):
-    # The common visual timeline uses a light field according to the shot palette.
+    # The lower band is dark across both localizations.
     samples=frames['scenes']
     header='''[Script Info]
 ScriptType: v4.00+
@@ -46,14 +47,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 '''
     previous=0
     for i,sc in enumerate(samples):
-        style='Dark' if sc['tag'] in ('opening','blind','patches','alerts','close') else 'Light'
+        style='Dark'
         for cue in sc[lang]:
             assert cue['start']>=previous and cue['end']<sc['start']+sc['duration']
             prev=cue['end'];previous=prev
             txt=cue['text'].replace('\n',r'\N')
             assert len(cue['text'].splitlines())<=2 and len(txt)<108
-            header+='Dialogue: 0,'+stamp(cue['start'])+','+stamp(cue['end'])+','+style+r',,0,0,0,,{\pos(960,919)}'+txt+'\n'
-    f=F/'audio'/f'voice-{lang}.ass';f.write_text(header,encoding='utf-8-sig')
+            header+='Dialogue: 0,'+stamp(cue['start'])+','+stamp(cue['end'])+','+style+r',,0,0,0,,{\pos(960,911)}'+txt+'\n'
+    s=next(e for e in samples if e['tag']=='review')
+    label='Unmatched peaks among alerts' if lang=='en' else 'Picos sin referencia entre los avisos'
+    header+='Dialogue: 1,'+stamp(s['start']+1.63)+','+stamp(s['start']+s['duration']-.04)+',Dark,,0,0,0,,'+r'{\an6\pos(918,400)\fs36\1c&HDBEA89&\fad(380,140)}'+label+'\n'
+    f=F/'audio'/f'voice-{lang}-labels.ass';f.write_text(header,encoding='utf-8-sig')
     return f
 def measure(source):
     r=capture(['ffmpeg','-hide_banner','-nostats','-i',str(source),'-vn','-af','loudnorm=I=-16:TP=-1.5:LRA=9:print_format=json','-f','null','-'])
@@ -63,25 +67,26 @@ def dest(lang):
     return D/f'Trustworthy-Atoms-118-{lang.upper()}.mp4'
 def video(lang):
     c=caption(lang)
-    audio=F/'audio'/f'voice-{lang}.wav'
+    master=BASE/('master-'+lang)/'main.mp4'
+    audio=F/'audio'/f'mix-{lang}.wav'
     v=measure(audio)
     norm='loudnorm=I=-16:TP=-1.5:LRA=9:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true,aresample=48000'.format(**v)
     filename=dest(lang)
-    vf='ass=audio/'+c.name+':fontsdir=assets/fonts:shaping=complex,format=yuv420p'
+    vf='ass=audio/'+c.name+':fontsdir=../media/fonts:shaping=complex,format=yuv420p'
     meta='eng' if lang=='en' else 'spa'
     title='Can we trust the atoms?' if lang=='en' else '¿Podemos fiarnos de los átomos?'
     cmd=['ffmpeg','-hide_banner','-nostats','-y','-threads','2','-i',str(master),'-i',str(audio),
          '-map','0:v:0','-map','1:a:0','-map_metadata','-1','-vf',vf,'-af',norm,
-         '-c:v','libx264','-preset','medium','-profile:v','high','-level','4.1','-crf','16','-threads','3',
+         '-c:v','libx264','-preset','medium','-profile:v','high','-level','4.1','-crf','17','-threads','4',
          '-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',
-         '-c:a','aac','-b:a','160k','-ac','2','-ar','48000','-movflags','+faststart',
+         '-c:a','aac','-b:a','192k','-ac','2','-ar','48000','-movflags','+faststart',
          '-metadata','title='+title+' | 1.18 · Agnuxo1Lab','-metadata','artist=Francisco Angulo de Lafuente',
          '-metadata','comment=MicHack3, challenge 1.18. Synthetic narration by Kokoro. CC BY 4.0 data from H. Eliasson and J. Wei et al. See NOTICE.txt.',
          '-metadata:s:a:0','language='+meta,'-metadata:s:v:0','language=eng','-t',str(length),str(filename)]
     run=capture(cmd)
     ff=[l.strip() for l in run.stderr.splitlines() if 'fontselect' in l]
     if not ff or 'SourceSans3' not in '\n'.join(ff):raise RuntimeError('Check subtitle fonts '+str(ff[:3]))
-    for ext in ('.vtt','.srt'):shutil.copy(audio.with_suffix(ext),filename.with_suffix(ext))
+    for ext in ('.vtt','.srt'):shutil.copy((F/'audio'/('voice-'+lang+ext)),filename.with_suffix(ext))
     print(lang,v['input_i'],ff[0],filename.stat().st_size,flush=True)
 def qa(lang):
     filename=dest(lang);streams,info=media(filename)
@@ -123,4 +128,8 @@ def sheet(lang):
 if __name__=='__main__':
     for op in sys.argv[1:]:
         assert op in ('caption','video','qa','sheet')
-        for lang in ('en','es'):globals()[op](lang)
+        import os
+        langlist=os.environ.get('FILM_LANG','en es').split()
+        for lang in langlist:
+            assert lang in ('en','es')
+            globals()[op](lang)

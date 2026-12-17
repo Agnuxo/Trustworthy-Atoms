@@ -1,152 +1,147 @@
 1
-00:00:00,273 --> 00:00:02,069
-¿Podemos fiarnos de los átomos?
+00:00:00,620 --> 00:00:06,247
+Observa este cristal. Un solo punto brillante
+puede revelar toda una columna de átomos.
 
 2
-00:00:02,364 --> 00:00:06,816
-Cada cruz blanca de esta simulación
-coincide con una columna de referencia.
+00:00:06,692 --> 00:00:10,146
+Cuando aumenta el ruido, ¿de
+qué medidas podemos fiarnos?
 
 3
-00:00:07,111 --> 00:00:08,598
-¿Te fiarías de la medida?
+00:00:11,806 --> 00:00:16,248
+Imagina que solo puedes conservar la
+mitad de estas imágenes simuladas.
 
 4
-00:00:09,173 --> 00:00:12,400
-Mira abajo. El detector
-se saltó una red entera.
+00:00:16,543 --> 00:00:22,798
+Con cualquiera de nuestros dos modelos,
+475 imágenes más superaron la prueba.
 
 5
-00:00:12,586 --> 00:00:16,218
-Treinta y un aciertos.
-Veintiocho columnas sin detectar.
+00:00:23,373 --> 00:00:25,646
+Usamos siempre el mismo detector.
 
 6
-00:00:16,404 --> 00:00:20,698
-Si solo puntuamos los picos detectados,
-el hueco puede pasar inadvertido.
+00:00:25,851 --> 00:00:31,887
+Con la confianza original, pasaron
+479 imágenes de baja calidad.
 
 7
-00:00:21,273 --> 00:00:24,247
-En la imagen experimental,
-sigue el círculo dorado.
+00:00:32,092 --> 00:00:35,865
+Con cualquiera de nuestros dos
+modelos de parches, solo cuatro.
 
 8
-00:00:24,564 --> 00:00:28,266
-El filtro gaussiano deja un pico
-débil por debajo del umbral.
+00:00:36,440 --> 00:00:39,633
+La pista está en los píxeles
+que rodean cada pico.
 
 9
-00:00:28,582 --> 00:00:31,365
-La pérdida de un pico no
-demuestra una vacante.
+00:00:39,860 --> 00:00:43,396
+Estudiamos un cuadrado de
+apenas nueve píxeles de lado.
 
 10
-00:00:31,940 --> 00:00:34,962
-Seguimos las mismas
-referencias en diez imágenes.
+00:00:43,623 --> 00:00:48,531
+Un clasificador ligero aprende qué
+patrones indican una detección fiable.
 
 11
-00:00:35,142 --> 00:00:38,793
-El filtrado redujo el error medio
-en las coincidencias comunes,
+00:00:49,373 --> 00:00:52,397
+Observa cómo responde
+cada píxel a sus vecinos.
 
 12
-00:00:38,973 --> 00:00:41,531
-pero perdió 28 y solo añadió dos.
+00:00:52,842 --> 00:00:56,838
+Con PixelFlow captamos estos
+patrones usando tres umbrales.
 
 13
-00:00:42,106 --> 00:00:45,387
-Con el detector fijo,
-puntuamos parches de 9 × 9.
+00:00:57,283 --> 00:01:00,696
+Así sabemos qué picos conviene
+examinar más de cerca.
 
 14
-00:00:45,570 --> 00:00:48,694
-PixelFlow actualiza cada
-celda según sus vecinas.
+00:01:01,640 --> 00:01:07,032
+En esas simulaciones, señalamos el 10 %
+de las detecciones con peor puntuación.
 
 15
-00:00:48,876 --> 00:00:53,398
-Ambos modelos ordenan las imágenes por
-la puntuación media de sus detecciones.
+00:01:07,234 --> 00:01:13,388
+Casi el 98 % de los avisos de PixelFlow
+carecían de referencia asociada.
 
 16
-00:00:53,973 --> 00:00:57,901
-En la prueba, falla toda
-imagen con F1 inferior a 0,8.
+00:01:13,589 --> 00:01:17,831
+Son 265 picos más que
+con los parches simples.
 
 17
-00:00:58,082 --> 00:01:04,473
-Al conservar la mitad de las imágenes, la
-confianza inicial dejó pasar 479 fallos.
+00:01:18,406 --> 00:01:21,634
+De vuelta al cristal,
+hicimos una prueba distinta.
 
 18
-00:01:04,654 --> 00:01:08,131
-Ambos modelos de parches
-dejaron pasar los mismos cuatro.
+00:01:22,073 --> 00:01:24,872
+¿Puede un filtro suave
+mejorar la medición?
 
 19
-00:01:08,706 --> 00:01:12,860
-Si retenemos la mitad por nivel de
-ruido, reaparecen cientos de fallos.
+00:01:25,311 --> 00:01:30,298
+Fíjate en la cruz blanca. Con el filtro
+gaussiano se acerca al anillo dorado.
 
 20
-00:01:13,047 --> 00:01:16,821
-PixelFlow debía superar a los
-parches simples en ambas pruebas.
+00:01:30,873 --> 00:01:35,966
+Comparamos 94 imágenes experimentales
+antes y después de filtrar.
 
 21
-00:01:17,008 --> 00:01:20,331
-Empató dos veces. Mantenemos
-la confianza inicial.
+00:01:36,153 --> 00:01:40,096
+En más de 25.000 sitios
+emparejados en ambos casos,
 
 22
-00:01:20,906 --> 00:01:23,811
-Revisemos el diez por
-ciento con menor puntuación.
+00:01:40,282 --> 00:01:42,774
+el error medio se redujo en un tercio.
 
 23
-00:01:23,995 --> 00:01:29,515
-PixelFlow localizó 265 picos sin
-pareja más que los parches simples.
+00:01:42,960 --> 00:01:47,231
+Y la puntuación global de F1
+se multiplicó por más de dos.
 
 24
-00:01:29,699 --> 00:01:34,898
-Localizó el 39 %. El
-máximo posible era el 40 %.
+00:01:47,806 --> 00:01:51,656
+Pruébalo en nuestro visor.
+Sigue una sola columna de átomos.
 
 25
-00:01:35,473 --> 00:01:40,223
-Solo 19 de 94 imágenes
-experimentales superaron el umbral.
+00:01:52,049 --> 00:01:54,946
+Cambia la proporción de
+imágenes que conservas,
 
 26
-00:01:40,409 --> 00:01:44,411
-Al conservar 47, se
-cuelan al menos 28 fallos.
+00:01:55,339 --> 00:01:58,131
+y observa el resultado
+en todo el conjunto.
 
 27
-00:01:44,596 --> 00:01:47,598
-Los tres métodos mostrados
-llegaron a ese límite.
+00:01:58,706 --> 00:02:02,244
+Repetimos el análisis con
+un procesador convencional.
 
 28
-00:01:48,173 --> 00:01:52,098
-El suavizado mejoró el F1 global
-en los dos conjuntos grandes.
+00:02:02,560 --> 00:02:06,731
+Los 23 archivos de predicciones
+fueron idénticos, byte a byte.
 
 29
-00:01:52,330 --> 00:01:57,631
-En nueve de las diez imágenes previas, mejoró
-la localización común y empeoró la detección.
+00:02:07,653 --> 00:02:10,957
+Desde miles de imágenes
+hasta una columna de átomos,
 
 30
-00:01:58,211 --> 00:02:01,915
-En el visor puedes alternar las
-marcas y cambiar la cobertura.
-
-31
-00:02:02,360 --> 00:02:06,358
-Antes de inferir un defecto, revisa
-las zonas sin marcar del original.
+00:02:11,402 --> 00:02:13,620
+cada medida está a tu alcance.
 

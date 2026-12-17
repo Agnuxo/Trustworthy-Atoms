@@ -1,14 +1,16 @@
-# Review of the delivered cuts
+# Documentary review · 1.18
 
-The two delivered videos last 126.6667 s. Both use a shared visual master with their own caption and voice tracks. We inspected frames from each of the 11 scenes after encoding. The master passed the local Hyperframes layout check. The release includes the subtitle text, chapter times and two FFmpeg reports.
+Both local masters run for 4,090 frames at 30 fps (136.33 seconds). Each uses one original instrumental score and a localized Kokoro voice mix. We listened to the narration and mixed excerpts, then inspected the encoded picture from every scene in both languages.
 
-|Check|Finding and action|
+|Check|Evidence|
 |---|---|
-|Opening|The initial field is a simulation. Increased contrast and size of the detection marks and the highlighted ring. The reveal reports all 28 missing references.|
-|Interpretation|Separated the mean predicted score from observed F1. Both models kept the same four failures. Added the requirement for two wins and the resulting decision.|
-|Comparison|Moved the failure-floor explanation into the speech. Added the 39.97% capture ceiling for the point budget and compared raw against smoothed F1 across the three data sources.|
-|Typography|Adjusted long headings and footer spacing. Rechecked a reduced-scale contact sheet for each language. The figures remain available at full size in the viewer.|
-|Motion and sound|Checked timing, cut order and caption reserve. The one long quiet interval in English is a 1.86 s pause between transfer and smoothing. No black transition reported by the decoder.|
-|Codecs|Both cuts decode to 3,800 1080p H.264 frames at 30 fps. AAC stereo at 48 kHz. Integrated loudness is −16.35 LUFS in English and −16.68 LUFS in Spanish.|
+|Opening and return|Wei 0009, strontium titanate. The scale uses 0.01577 nm per source pixel. Reference 342 appears at the same spot in each registered field.|
+|Image ranking|Rebuilt the two grids from the sorted test scores. At half coverage both patch models retained 2,294 views meeting F1 ≥ 0.80, compared with 1,819 for starter confidence. The per-model ordering is explicit.|
+|Peak review|Recomputed the 34,673 lowest-ranked detections of each method from the column archive. The extra 265 unmatched peaks refer to equal-sized queues. Added a heading to make this distinction legible.|
+|Physical measurement|The two marked crops share a 15 × 15 pixel grid. Their error relative to reference 342 is 1.812 and 0.699 pixels. The whole-cohort comparison uses 25,683 common sites.|
+|Scope|The image and point selection results refer to simulated data. The separate results in 94 experimental images refer to Gaussian filtering. The [study decision](../results/decision.json) is unchanged.|
+|Interactive scene|Checked the visible slider against the 50% and 75% labels after it stopped moving. Adjusted the CSS windows and checked the re-rendered screenshots. The offline viewer includes 40 example fields and cohort-wide ranking tables.|
+|Picture|Moved the caption lane away from the graphics and a footnote away from the second ranking grid. Hyperframes checked both picture masters at 33 samples each. No unresolved layout or contrast findings.|
+|Sound|The underscore uses original notes and a gradual gain envelope. Each final video passed a full FFmpeg decode and integrated loudness check. The delivered [English](../docs/video/QA-en.json) and [Spanish](../docs/video/QA-es.json) reports give actual levels and checksums.|
 
-Patches, scores and plotted points come from the released analysis. The narration is computer generated. The report and viewer carry the underlying coordinates, denominators, limitations and attribution. Physical vacancies cannot be inferred from these overlays.
+The conditions and limitations of each experiment are in the [paper](../docs/summary.pdf) and [methods](../docs/methods.md). See the [build guide](BUILD.md) and [timing](timing.json) for the audiovisual edition.

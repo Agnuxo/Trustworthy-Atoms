@@ -1,153 +1,147 @@
 WEBVTT
 
 1
-00:00:00.373 --> 00:00:01.773
-Can we trust the atoms?
+00:00:00.593 --> 00:00:06.924
+Look closely. In this crystal, a single bright
+spot can reveal a whole column of atoms.
 
 2
-00:00:02.218 --> 00:00:06.311
-Every white cross in this simulated
-image matches a reference column.
+00:00:07.369 --> 00:00:10.789
+As noise creeps in, which
+measurements can we trust?
 
 3
-00:00:06.756 --> 00:00:08.459
-Would you trust this measurement?
+00:00:11.806 --> 00:00:16.203
+Imagine you could keep just
+half of these simulated images.
 
 4
-00:00:09.430 --> 00:00:12.802
-Now look below. The detector
-missed an entire lattice.
+00:00:16.576 --> 00:00:22.798
+With either of our two models, an
+extra 475 passed the quality test.
 
 5
-00:00:13.247 --> 00:00:16.947
-Thirty-one correct detections.
-Twenty-eight missing columns.
+00:00:23.381 --> 00:00:26.265
+The detector stayed exactly the same.
 
 6
-00:00:17.392 --> 00:00:20.343
-A score based on detected
-peaks can miss the gap.
+00:00:26.710 --> 00:00:31.836
+The original confidence score
+let 479 failures through.
 
 7
-00:00:21.273 --> 00:00:24.348
-In this experimental image,
-follow the gold ring.
+00:00:32.281 --> 00:00:35.853
+With either patch model,
+that number fell to just four.
 
 8
-00:00:24.532 --> 00:00:28.466
-Gaussian smoothing pushes a weak
-peak below the detection threshold.
+00:00:36.440 --> 00:00:39.685
+The clue lies in the
+pixels around each peak.
 
 9
-00:00:28.650 --> 00:00:31.365
-A missing peak alone
-cannot prove a vacancy.
+00:00:39.893 --> 00:00:43.251
+We examine a square
+just nine pixels across.
 
 10
-00:00:31.940 --> 00:00:35.488
-Across ten images, we tracked
-the same reference positions.
+00:00:43.459 --> 00:00:48.531
+A small classifier learns which
+patterns signal a reliable detection.
 
 11
-00:00:35.682 --> 00:00:38.508
-Smoothing reduced mean
-error on common matches,
+00:00:49.106 --> 00:00:52.625
+Now watch how each pixel
+responds to its neighbours.
 
 12
-00:00:38.703 --> 00:00:41.531
-but lost 28 matches and gained only two.
+00:00:52.841 --> 00:00:57.154
+We use PixelFlow to capture these
+patterns at three thresholds.
 
 13
-00:00:42.106 --> 00:00:45.771
-We kept the detector fixed
-and scored each 9 × 9 patch.
+00:00:57.371 --> 00:01:01.065
+They help us decide which
+peaks deserve a closer look.
 
 14
-00:00:46.130 --> 00:00:48.841
-PixelFlow updates each
-cell from its neighbors.
+00:01:01.640 --> 00:01:07.059
+In the same simulations, we flagged the
+lowest-scoring tenth of detections for review.
 
 15
-00:00:49.199 --> 00:00:53.398
-Both patch models rank images by
-the mean score of their detections.
+00:01:07.385 --> 00:01:12.532
+Nearly 98% of PixelFlow's alerts
+had no matching reference.
 
 16
-00:00:54.229 --> 00:00:58.874
-On held-out scenes, any
-image below 0.8 in F1 fails.
+00:01:12.858 --> 00:01:17.831
+That's 265 more unmatched
+peaks than with plain patches.
 
 17
-00:00:59.319 --> 00:01:04.691
-Keeping half the views, starter
-confidence let 479 failures through.
+00:01:18.406 --> 00:01:21.350
+Back in our crystal,
+we ran a separate test.
 
 18
-00:01:05.136 --> 00:01:07.778
-Both patch models let
-through the same four.
+00:01:21.564 --> 00:01:24.663
+Can a gentle filter
+improve the measurement?
 
 19
-00:01:08.966 --> 00:01:12.698
-Take half at each noise level
-and hundreds of failures return.
+00:01:24.877 --> 00:01:30.298
+Watch the white cross. With Gaussian
+smoothing, it lands closer to the gold ring.
 
 20
-00:01:13.143 --> 00:01:16.368
-We required PixelFlow to
-beat plain patches twice.
+00:01:30.947 --> 00:01:35.983
+We compared 94 experimental images,
+before and after smoothing.
 
 21
-00:01:16.813 --> 00:01:19.973
-It tied both times, so we
-kept starter confidence.
+00:01:36.428 --> 00:01:40.097
+At over 25,000 sites matched both times,
 
 22
-00:01:21.228 --> 00:01:24.268
-Now review the lowest scoring
-tenth of all detections.
+00:01:40.542 --> 00:01:43.615
+the average position
+error fell by a third.
 
 23
-00:01:24.713 --> 00:01:29.908
-PixelFlow flagged 265 more
-unmatched peaks than plain patches.
+00:01:44.060 --> 00:01:47.129
+And the pooled F1 score more than doubled.
 
 24
-00:01:30.353 --> 00:01:34.454
-It caught 39%. The most
-we could catch was 40%.
+00:01:47.806 --> 00:01:52.166
+Try it yourself. Open our viewer
+and follow a single column.
 
 25
-00:01:35.820 --> 00:01:39.448
-Only 19 of 94 experimental views passed.
+00:01:52.378 --> 00:01:55.350
+Then change the share of images you keep,
 
 26
-00:01:39.893 --> 00:01:43.722
-Keeping 47 means accepting
-at least 28 failures.
+00:01:55.562 --> 00:01:58.131
+and watch the whole collection respond.
 
 27
-00:01:44.167 --> 00:01:46.495
-All three rankings shown
-reached that limit.
+00:01:58.706 --> 00:02:02.692
+We ran the full analysis again
+on an ordinary processor.
 
 28
-00:01:48.196 --> 00:01:51.441
-Smoothing raised pooled
-F1 in both larger sets.
+00:02:02.959 --> 00:02:06.731
+All 23 prediction files
+matched, byte for byte.
 
 29
-00:01:51.886 --> 00:01:57.600
-Yet in nine of the ten earlier fields, common
-matches moved closer while detection got worse.
+00:02:07.653 --> 00:02:11.747
+From thousands of images
+down to one column of atoms,
 
 30
-00:01:58.270 --> 00:02:01.742
-Open the viewer, switch the
-overlays, and change the coverage.
-
-31
-00:02:02.187 --> 00:02:06.277
-Check the raw image for missed
-regions before you infer a defect.
+00:02:12.192 --> 00:02:15.012
+every measurement is
+open for you to check.
 

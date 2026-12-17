@@ -3,9 +3,17 @@
 **A paired audit of atomic-column measurements in STEM**  
 [Francisco Angulo de Lafuente](https://orcid.org/0009-0001-1634-7063) · Agnuxo1Lab · [ML for Microscopy Hackathon 3](https://kaliningroup.github.io/mic_hackathon_3/) · [Challenge 1.18](https://github.com/DL4EM/michack3-trustworthy-atoms) · December 2026
 
-**[Open the interactive viewer](https://agnuxo.github.io/Trustworthy-Atoms/)** · [Two-page report](https://agnuxo.github.io/Trustworthy-Atoms/summary.pdf) · [Watch in English](https://youtu.be/lU13n5EG75Y) · [Ver en español](https://youtu.be/zkveNVKUC9Q) · [Reproduce](docs/reproduction.md)
+**[Open the interactive viewer](https://agnuxo.github.io/Trustworthy-Atoms/)** · [Two-page report](https://agnuxo.github.io/Trustworthy-Atoms/summary.pdf) · [Watch in English](https://youtu.be/J8UPOrzKdXU) · [Ver en español](https://youtu.be/egNMDTie2NU) · [Reproduce](docs/reproduction.md)
 
 [Offline viewer](review.html) · [PDF](docs/summary.pdf) · [Films and captions](docs/pitch.md) · [23 prediction CSVs](https://drive.google.com/file/d/1m10GRb8Lyt9I8eBCvJZ791wSiJrx86mB/view?usp=drivesdk) · [Data and licenses](NOTICE.txt)
+
+**Which images would you keep if you could study only half?** With the detector fixed, both patch models selected **2,294** images meeting the F1 ≥ 0.80 threshold, against **1,819** for detector confidence. That is **475 more** at the same budget of 2,298 images, drawn from 4,596 held-out simulated views.
+
+At the level of individual detections, **PixelFlow flagged 265 more unmatched peaks** than plain patches in the same simulations with a 10% review budget. In a separate experiment on 94 real images, Gaussian smoothing reduced mean position error by a third at the 25,683 reference sites matched in both conditions.
+
+[**Follow a column through the film**](https://youtu.be/J8UPOrzKdXU) or [**try the viewer**](https://agnuxo.github.io/Trustworthy-Atoms/). Select an experimental field and toggle the Gaussian filter. Then change the share of images to keep and compare the rankings. An independent CPU replay reproduced **all 23 prediction files byte for byte**.
+
+## What the viewer reveals
 
 ![Synthetic scene 170, view 00. The detector finds 31 columns and misses 28. Every prediction matches a reference but the image fails.](docs/figures/header.gif)
 
@@ -119,7 +127,7 @@ Review the original and smoothed fields side by side. A high score on detected p
 - **Author.** [Francisco Angulo de Lafuente](https://orcid.org/0009-0001-1634-7063), Agnuxo1Lab, independent researcher. The analysis, patch integration, sensitivity tests and viewer were built during the hackathon. The [public study snapshot](docs/study.bundle) preserves the executable files from local lock `a84017a044e4102ea8fc28505a77a67c5a0a32cd`. One upstream contact field was removed. [Verify the source trees](docs/reproduction.md#verify-the-locked-study). The [methods and limitations](docs/methods.md) separate primary, secondary and post hoc results.
 - **Previous work.** The [DL4EM starter](https://github.com/DL4EM/michack3-trustworthy-atoms/tree/cd3a2869c19a840492ccdd50ed6e9e414465baf3) supplies the detector, importer conventions and evaluator under MIT. PixelFlow is the author's pre-event general-purpose toolkit, frozen at `59b9b903f5df13ba21d2c5b44560da8f15b024b6` under Apache 2.0. [Upstream digests](vendor/sources.json) cover every bundled upstream file. The upstream citation file omits a contact line and its checksum was updated. No pretrained microscopy network or external training set was used.
 - **Sources.** H. Eliasson, [Model Weights and Data](https://doi.org/10.5281/zenodo.10887716), 2024, and [Eliasson & Erni](https://doi.org/10.1038/s41524-024-01360-0), 2024. J. Wei, B. Blaiszik, D. Morgan & P. Voyles, [Benchmark Dataset for Locating Atoms in STEM images](https://doi.org/10.18126/E73H-3W6N), 2021, and [Wei et al.](https://doi.org/10.1093/micmic/ozac043), 2023. Data and adaptations are credited under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The images were normalized, cropped or filtered for display and annotated with measurements.
-- **AI assistance.** The author used OpenAI ChatGPT and Codex for development, analysis checks and presentation. Claude Opus 5.5 reviewed the study design, aggregate failure counts and an English draft. One request hit its output limit. A later editorial review completed. All suggestions were checked against the measurements. The videos use synthetic Kokoro narration. No generative model supplied a coordinate or a score. All science runs locally on CPU. See [NOTICE](NOTICE.txt) and [the media notes](docs/pitch.md).
+- **AI assistance.** The author used OpenAI ChatGPT and Codex for development, analysis checks and presentation. Claude Opus 5.5 reviewed the study design, aggregate failure counts and an English draft. One request hit its output limit. Two subsequent reviews covered the paper and the documentary script. All suggestions were checked against the measurements. The videos use synthetic Kokoro narration and an original instrumental score. No generative model supplied a coordinate or a score. All science runs locally on CPU. See [NOTICE](NOTICE.txt) and [the media notes](docs/pitch.md).
 
 All scores here are local measurements under the starter protocol. No jury decision or physical validation is implied.
 

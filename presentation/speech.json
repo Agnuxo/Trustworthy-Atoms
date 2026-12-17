@@ -1,141 +1,139 @@
 [
   [
-    "opening",
+    "crystal",
     [
-      "Can we trust the atoms?",
-      "Every white cross in this simulated image matches a reference column.",
-      "Would you trust this measurement?"
+      "Look closely. In this crystal, a single bright spot can reveal a whole column of atoms.",
+      "As noise creeps in, which measurements can we trust?"
     ],
     [
-      "¿Podemos fiarnos de los átomos?",
-      "Cada cruz blanca de esta simulación coincide con una columna de referencia.",
-      "¿Te fiarías de la medida?"
+      "Observa este cristal. Un solo punto brillante puede revelar toda una columna de átomos.",
+      "Cuando aumenta el ruido, ¿de qué medidas podemos fiarnos?"
     ]
   ],
   [
-    "blind",
+    "selection",
     [
-      "Now look below. The detector missed an entire lattice.",
-      "Thirty-one correct detections. Twenty-eight missing columns.",
-      "A score based on detected peaks can miss the gap."
+      "Imagine you could keep just half of these simulated images.",
+      "With either of our two models, an extra four hundred and seventy-five passed the quality test."
     ],
     [
-      "Mira abajo. El detector se saltó una red entera.",
-      "Treinta y un aciertos. Veintiocho columnas sin detectar.",
-      "Si solo puntuamos los picos detectados, el hueco puede pasar inadvertido."
+      "Imagina que solo puedes conservar la mitad de estas imágenes simuladas.",
+      "Con cualquiera de nuestros dos modelos, cuatrocientas setenta y cinco imágenes más superaron la prueba."
     ]
   ],
   [
-    "smoothing",
+    "result",
     [
-      "In this experimental image, follow the gold ring.",
-      "Gaussian smoothing pushes a weak peak below the detection threshold.",
-      "A missing peak alone cannot prove a vacancy."
+      "The detector stayed exactly the same.",
+      "The original confidence score let four hundred and seventy-nine failures through.",
+      "With either patch model, that number fell to just four."
     ],
     [
-      "En la imagen experimental, sigue el círculo dorado.",
-      "El filtro gaussiano deja un pico débil por debajo del umbral.",
-      "La pérdida de un pico no demuestra una vacante."
+      "Usamos siempre el mismo detector.",
+      "Con la confianza original, pasaron cuatrocientas setenta y nueve imágenes de baja calidad.",
+      "Con cualquiera de nuestros dos modelos de parches, solo cuatro."
     ]
   ],
   [
-    "paired",
+    "neighbours",
     [
-      "Across ten images, we tracked the same reference positions.",
-      "Smoothing reduced mean error on common matches,",
-      "but lost twenty-eight matches and gained only two."
+      "The clue lies in the pixels around each peak.",
+      "We examine a square just nine pixels across.",
+      "A small classifier learns which patterns signal a reliable detection."
     ],
     [
-      "Seguimos las mismas referencias en diez imágenes.",
-      "El filtrado redujo el error medio en las coincidencias comunes,",
-      "pero perdió veintiocho y solo añadió dos."
+      "La pista está en los píxeles que rodean cada pico.",
+      "Estudiamos un cuadrado de apenas nueve píxeles de lado.",
+      "Un clasificador ligero aprende qué patrones indican una detección fiable."
     ]
   ],
   [
-    "patches",
+    "process",
     [
-      "We kept the detector fixed and scored each nine by nine patch.",
-      "Pixel Flow updates each cell from its neighbors.",
-      "Both patch models rank images by the mean score of their detections."
+      "Now watch how each pixel responds to its neighbours.",
+      "We use Pixel Flow to capture these patterns at three thresholds.",
+      "They help us decide which peaks deserve a closer look."
     ],
     [
-      "Con el detector fijo, puntuamos parches de nueve por nueve.",
-      "Píxel Flou actualiza cada celda según sus vecinas.",
-      "Ambos modelos ordenan las imágenes por la puntuación media de sus detecciones."
+      "Observa cómo responde cada píxel a sus vecinos.",
+      "Con Píxel Flou captamos estos patrones usando tres umbrales.",
+      "Así sabemos qué picos conviene examinar más de cerca."
     ]
   ],
   [
-    "ranking",
+    "review",
     [
-      "On held-out scenes, any image below zero point eight in F one fails.",
-      "Keeping half the views, starter confidence let four hundred and seventy-nine failures through.",
-      "Both patch models let through the same four."
+      "In the same simulations, we flagged the lowest scoring tenth of detections for review.",
+      "Nearly ninety-eight per cent of Pixel Flow's alerts had no matching reference.",
+      "That's two hundred and sixty-five more unmatched peaks than with plain patches."
     ],
     [
-      "En la prueba, falla toda imagen con efe uno inferior a cero coma ocho.",
-      "Al conservar la mitad de las imágenes, la confianza inicial dejó pasar cuatrocientos setenta y nueve fallos.",
-      "Ambos modelos de parches dejaron pasar los mismos cuatro."
+      "En esas simulaciones, señalamos el diez por ciento de las detecciones con peor puntuación.",
+      "Casi el noventa y ocho por ciento de los avisos de Píxel Flou carecían de referencia asociada.",
+      "Son doscientos sesenta y cinco picos más que con los parches simples."
     ]
   ],
   [
-    "mixture",
+    "focus",
     [
-      "Take half at each noise level and hundreds of failures return.",
-      "We required Pixel Flow to beat plain patches twice.",
-      "It tied both times, so we kept starter confidence."
+      "Back in our crystal, we ran a separate test.",
+      "Can a gentle filter improve the measurement?",
+      "Watch the white cross. With Gaussian smoothing, it lands closer to the gold ring."
     ],
     [
-      "Si retenemos la mitad por nivel de ruido, reaparecen cientos de fallos.",
-      "Píxel Flou debía superar a los parches simples en ambas pruebas.",
-      "Empató dos veces. Mantenemos la confianza inicial."
+      "De vuelta al cristal, hicimos una prueba distinta.",
+      "¿Puede un filtro suave mejorar la medición?",
+      "Fíjate en la cruz blanca. Con el filtro gaussiano se acerca al anillo dorado."
     ]
   ],
   [
-    "alerts",
+    "evidence",
     [
-      "Now review the lowest scoring tenth of all detections.",
-      "Pixel Flow flagged two hundred and sixty-five more unmatched peaks than plain patches.",
-      "It caught thirty-nine percent. The most we could catch was forty percent."
+      "We compared ninety-four experimental images, before and after smoothing.",
+      "At over twenty-five thousand sites matched both times,",
+      "the average position error fell by a third.",
+      "And the pooled F one score more than doubled."
     ],
     [
-      "Revisemos el diez por ciento con menor puntuación.",
-      "Píxel Flou localizó doscientos sesenta y cinco picos sin pareja más que los parches simples.",
-      "Localizó el treinta y nueve por ciento. El máximo posible era el cuarenta por ciento."
+      "Comparamos noventa y cuatro imágenes experimentales antes y después de filtrar.",
+      "En más de veinticinco mil sitios emparejados en ambos casos,",
+      "el error medio se redujo en un tercio.",
+      "Y la puntuación global de efe uno se multiplicó por más de dos."
     ]
   ],
   [
-    "transfer",
+    "viewer",
     [
-      "Only nineteen of ninety-four experimental views passed.",
-      "Keeping forty-seven means accepting at least twenty-eight failures.",
-      "All three rankings shown reached that limit."
+      "Try it yourself. Open our viewer and follow a single column.",
+      "Then change the share of images you keep,",
+      "and watch the whole collection respond."
     ],
     [
-      "Solo diecinueve de noventa y cuatro imágenes experimentales superaron el umbral.",
-      "Al conservar cuarenta y siete, se cuelan al menos veintiocho fallos.",
-      "Los tres métodos mostrados llegaron a ese límite."
+      "Pruébalo en nuestro visor. Sigue una sola columna de átomos.",
+      "Cambia la proporción de imágenes que conservas,",
+      "y observa el resultado en todo el conjunto."
     ]
   ],
   [
-    "contrast",
+    "replay",
     [
-      "Smoothing raised pooled F one in both larger sets.",
-      "Yet in nine of the ten earlier fields, common matches moved closer while detection got worse."
+      "We ran the full analysis again on an ordinary processor.",
+      "All twenty-three prediction files matched, byte for byte."
     ],
     [
-      "El suavizado mejoró la efe uno global en los dos conjuntos grandes.",
-      "En nueve de las diez imágenes previas, mejoró la localización común y empeoró la detección."
+      "Repetimos el análisis con un procesador convencional.",
+      "Los veintitrés archivos de predicciones fueron idénticos, bait a bait."
     ]
   ],
   [
-    "close",
+    "outro",
     [
-      "Open the viewer, switch the overlays, and change the coverage.",
-      "Check the raw image for missed regions before you infer a defect."
+      "From thousands of images down to one column of atoms,",
+      "every measurement is open for you to check."
     ],
     [
-      "En el visor puedes alternar las marcas y cambiar la cobertura.",
-      "Antes de inferir un defecto, revisa las zonas sin marcar del original."
+      "Desde miles de imágenes hasta una columna de átomos,",
+      "cada medida está a tu alcance."
     ]
   ]
 ]
